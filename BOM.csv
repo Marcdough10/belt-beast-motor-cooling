@@ -1,0 +1,37 @@
+Section,Item,Qty,Type,Spec / notes,Source file or link
+MOTOR COOLING (X and Y motors),Top cap - right,1,Print,22 mm air outlet / plenum / 3 bolt ears,Print/Motor cooling/Right top cap.3mf ; STEP/Motor cooling/Right top cap.step
+MOTOR COOLING (X and Y motors),Top cap - left (mirror),1,Print,,Print/Motor cooling/Left top cap.3mf ; STEP/Motor cooling/Left top cap.step
+MOTOR COOLING (X and Y motors),Outside clamp - right,1,Print,Presses outside sink 0.3 mm / air duct,Print/Motor cooling/Right outside clamp.3mf ; STEP/Motor cooling/Right outside clamp.step
+MOTOR COOLING (X and Y motors),Outside clamp - left (mirror),1,Print,,Print/Motor cooling/Left outside clamp.3mf ; STEP/Motor cooling/Left outside clamp.step
+MOTOR COOLING (X and Y motors),Connector clamp - right,1,Print,Presses connector sink 0.3 mm / 22 mm air inlet + riser / cable gland,Print/Motor cooling/Right connector clamp.3mf ; STEP/Motor cooling/Right connector clamp.step
+MOTOR COOLING (X and Y motors),Connector clamp - left (mirror),1,Print,,Print/Motor cooling/Left connector clamp.3mf ; STEP/Motor cooling/Left connector clamp.step
+MOTOR COOLING (X and Y motors),Cable clamp plate - right,1,Print,Seals wire slot / sized for ~4 mm round cable,Print/Motor cooling/Right cable plate.3mf ; STEP/Motor cooling/Right cable plate.step
+MOTOR COOLING (X and Y motors),Cable clamp plate - left (mirror),1,Print,,Print/Motor cooling/Left cable plate.3mf ; STEP/Motor cooling/Left cable plate.step
+MOTOR COOLING (X and Y motors),Heatsink 28x28x20 mm,2,Buy,Rear cap / mounted rotated 45 deg,https://www.newegg.com/p/13C-003M-000P7
+MOTOR COOLING (X and Y motors),Heatsink 25x25x10 mm,4,Buy,Outside face + connector face / fins parallel to shaft,https://www.newegg.com/p/3C6-073R-000P7
+MOTOR COOLING (X and Y motors),Thermal pad 28x28x1 mm,2,Buy,3 W/mK or better / compresses ~30%,
+MOTOR COOLING (X and Y motors),Thermal pad 25x25x1 mm,4,Buy,3 W/mK or better / compresses ~30%,
+MOTOR COOLING (X and Y motors),M3 screw - motor rear cap,6,Buy,3 per motor / 3 mm longer than the motor's original rear-cap screws,
+MOTOR COOLING (X and Y motors),M3 x 8 self-tapping screw,4,Buy,Original clamp screws: green + orange ears into blue (Ø2.5 pilots) / 2 per motor,
+MOTOR COOLING (X and Y motors),M3 x 10 self-tapping screw,6,Buy,Cable clamp plate (2 per motor) + green-to-orange clamp joint (1 per motor),
+MOTOR COOLING (X and Y motors),M3 x 14 self-tapping screw,4,Buy,Clamp end screws (green front end + orange -x end) / head on top of blue boss / threads down into clamp ear / 1 each per clamp,
+MOTOR COOLING (X and Y motors),M3 x 20 self-tapping screw,4,Buy,"Inside-corner clamp screws / head in the blue roof pocket / threads down into the green + orange ears (Ø2.5 pilot, ~6.5 mm) / 1 each per clamp",
+MOTOR COOLING (X and Y motors),Foam tape (thin closed-cell),1 roll,Buy,Seal cable groove and small leaks along motor corners,
+MOTOR COOLING (X and Y motors),CPAP blower for motor cooling,1,Buy,WS7040-class CPAP fan + controller / mounted outside enclosure / run 25-40%,https://fabreeko.com/products/cpap-fan-10ws7040-hose-by-mellow
+MOTOR COOLING (X and Y motors),22 mm Y coupler (inlet),1,Buy,Splits one blower to both motor inlets,
+MOTOR COOLING (X and Y motors),22 mm CPAP hose,~1.8 m,Buy,Air IN at the orange (connector clamp) spigot: ~0.79 m each (through back wall -> up over roof -> Y coupler). Air OUT at the blue (top cap) spigot: ~0.11 m each (through back wall). Plus blower feed,
+MOTOR COOLING (X and Y motors),Back-wall pass-through plate - inner,2,Print,"One per motor / 3 mm plate + 4.6 mm hose sleeves (23 ID, 26 OD) + 4.6 mm bolt spacers / for 0.2 in canvas-insulation-reflective wall (cut 27 mm + 7.5 mm holes)",Print/Back wall pass-through/Right inner plate.3mf ; STEP/Back wall pass-through/Right inner plate.step
+MOTOR COOLING (X and Y motors),Back-wall pass-through clamp frame - outer,2,Print,One per motor / 3 mm / bottoms on the spacers (wall squeezed ~10%) / hex nut traps,Print/Back wall pass-through/Right outer frame.3mf ; STEP/Back wall pass-through/Right outer frame.step
+MOTOR COOLING (X and Y motors),M3 x 12 bolt + M3 nut,8,Buy,4 per pass-through plate (3 mm plate + 4.6 mm spacer + 3 mm frame),
+CPAP HOSES,Y connector,1,Print,3x barb for 15 mm ID hose,Print/CPAP hoses/Y connector.3mf ; STEP/CPAP hoses/Y connector.step
+CPAP HOSES,Hose coupler,as needed,Print,"Barb-barb, 15 mm ID hose",Print/CPAP hoses/Hose coupler.3mf ; STEP/CPAP hoses/Hose coupler.step
+CPAP HOSES,Barb cap,as needed,Print,Fits over 16.2 mm barb ridges,Print/CPAP hoses/Barb cap.3mf ; STEP/CPAP hoses/Barb cap.step
+CPAP HOSES,Cuff adapter,as needed,Print,Print the fit test ring first,Print/CPAP hoses/Cuff adapter.3mf ; STEP/CPAP hoses/Cuff adapter.step
+CPAP HOSES,Cuff fit test ring,1,Print,Quick socket fit check for the cuff adapter,Print/CPAP hoses/Cuff fit test ring.3mf
+CPAP ELECTRONICS HOUSING,Shell,1,Print,"Walls + top in one piece, prints top-down",Print/CPAP housing/Shell.3mf ; STEP/CPAP housing/Shell.step
+CPAP ELECTRONICS HOUSING,Bottom plate,1,Print,Screws on after the blowers and boards are fitted,Print/CPAP housing/Bottom plate.3mf ; STEP/CPAP housing/Bottom plate.step
+CPAP ELECTRONICS HOUSING,Back panel,1,Print,,Print/CPAP housing/Back panel.3mf ; STEP/CPAP housing/Back panel.step
+CPAP ELECTRONICS HOUSING,Side panel left / right,1 each,Print,,Print/CPAP housing/Side panel left.3mf ; Print/CPAP housing/Side panel right.3mf
+CPAP ELECTRONICS HOUSING,CPAP blower kit,2,Buy,Holds 2 kits (blower + blue driver board + black adapter board + pot),
+CPAP ELECTRONICS HOUSING,M2.5 self-drilling screw - blowers,6,Buy,"3 per blower, 2.9 mm lid holes",
+CPAP ELECTRONICS HOUSING,M3 self-tapping screw - boards + bottom plate,as needed,Buy,Pilot holes in the model,

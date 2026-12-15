@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belt Beast Motor Cooling Build Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each build step is a figure + "you need" hardware strip + numbered instructions. */
+:root {
+  --bg: #f2f3f4;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5a6068;
+  --line: #d6d9dd;
+  --accent: #e2550f;          /* Belt Beast orange */
+  --accent-ink: #ffffff;
+  --note-bg: #fff3ea;
+  --note-line: #f3c4a6;
+  --chip-bg: #eceef0;
+  --font-display: "Anton", "Oswald", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111315; --surface: #1a1d20; --fg: #eceef0; --muted: #9aa1a9; --line: #2d3136;
+    --accent: #ff7a33; --accent-ink: #111315; --note-bg: #2a1d14; --note-line: #5c3a24; --chip-bg: #24282c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111315; --surface: #1a1d20; --fg: #eceef0; --muted: #9aa1a9; --line: #2d3136;
+  --accent: #ff7a33; --accent-ink: #111315; --note-bg: #2a1d14; --note-line: #5c3a24; --chip-bg: #24282c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; text-wrap: balance; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); text-transform: uppercase; }
+h3 { font-size: 1.45rem; text-transform: uppercase; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { padding-top: 36px; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.eyebrow b { color: var(--accent); font-weight: 500; }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.hero { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.hero img { display: block; width: 100%; height: auto; }
+.draft { border-left: 4px solid var(--accent); background: var(--note-bg); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+
+/* contents */
+nav.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+nav.toc a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+nav.toc a:hover { border-color: var(--accent); }
+nav.toc .n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+nav.toc .t { font-family: var(--font-display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.02em; }
+nav.toc .s { font-size: 0.85rem; color: var(--muted); }
+
+/* sections */
+section { display: grid; gap: 22px; }
+.sec-head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+.sec-head .kicker { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel h3 { font-size: 1.1rem; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+.swatch { display: inline-block; width: 26px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.swatch.new { background: var(--accent); }
+.swatch.old { background: #cccccc; border: 1px solid var(--muted); }
+
+/* step 1: one straight-on view per carriage face */
+.face-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.face-views figure { margin: 0; background: #fff; border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
+.face-views figure:nth-child(2n) { border-right: 0; }
+.face-views figure:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.face-views img { display: block; width: 100%; height: auto; }
+.face-views figcaption { padding: 8px 12px; font-size: 0.9rem; background: var(--surface); border-top: 1px solid var(--line); }
+.step-text-wide { border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .face-views { grid-template-columns: 1fr; } .face-views figure { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media print { .face-views img { max-height: 200px; width: auto; max-width: 100%; margin: 0 auto; } }
+/* text-only step (no picture needed) */
+.step-body.text-only { grid-template-columns: 1fr; }
+/* builder photos */
+.step-img.photo { background: #111; justify-content: center; }
+.step-img.photo img { max-height: 620px; width: auto; max-width: 100%; margin: 0 auto; }
+.step-img.photo-pair { display: grid; grid-template-columns: 1fr; gap: 2px; align-content: center; }
+.step-img.photo-pair img { max-height: 420px; }
+@media print { .step-img.photo img { max-height: 250px; } .step-img.photo-pair img { max-height: 160px; } }
+/* teardown photo slots (filled in from the builder's photos) */
+.photo-slot { min-height: 220px; justify-content: center; background: repeating-linear-gradient(135deg, var(--surface), var(--surface) 10px, var(--chip-bg, #eee) 10px, var(--chip-bg, #eee) 20px); }
+.photo-slot span { padding: 10px 14px; font-size: 0.9rem; color: var(--muted, #666); text-align: center; }
+/* step card */
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; break-inside: avoid; page-break-inside: avoid; }
+.step-head { display: flex; align-items: baseline; gap: 14px; padding: 16px 18px 10px; flex-wrap: wrap; }
+.step-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+.step-head h3 { flex: 1 1 240px; }
+.step-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.step-img { background: #fff; border-right: 1px solid var(--line); display: flex; align-items: center; }
+.step-img img { display: block; width: 100%; height: auto; }
+.step-text { padding: 16px 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.need { display: grid; gap: 6px; }
+.need .label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; background: var(--chip-bg); border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+.chip b { color: var(--accent); font-weight: 500; margin-right: 4px; }
+ol.do { margin: 0; padding-left: 1.3em; display: grid; gap: 7px; }
+ol.do li::marker { font-family: var(--font-mono); color: var(--muted); }
+.tip { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 4px; padding: 9px 12px; font-size: 0.9em; }
+.tip strong { color: var(--accent); }
+
+table.pins { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+table.pins th, table.pins td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.pins th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; }
+pre { background: var(--chip-bg); border-radius: 4px; padding: 10px 12px; overflow-x: auto; margin: 0; font-family: var(--font-mono); font-size: 0.85rem; }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+@media (max-width: 720px) {
+  .step-body { grid-template-columns: 1fr; }
+  .step-img { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --fg: #111; --muted: #555; --line: #ccc; --accent: #d4500c; --note-bg: #fff4ec; --chip-bg: #f0f1f2; color-scheme: light; }
+  body { padding: 0; font-size: 11pt; }
+  .wrap { gap: 22px; max-width: none; }
+  nav.toc a { break-inside: avoid; }
+  section { break-before: page; }
+  .top + section, .no-break { break-before: auto; }
+  .step { break-inside: avoid; }
+  body { font-size: 9.5pt; line-height: 1.45; }
+  .step-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .step-img img { max-height: 255px; width: auto; max-width: 100%; margin: 0 auto; }
+  .step-head { padding: 10px 14px 6px; }
+  .step-num { font-size: 1.8rem; }
+  .step-text { padding: 10px 14px; gap: 9px; }
+  ol.do { gap: 3px; }
+  .tip { padding: 6px 10px; }
+  .chip { font-size: 0.75rem; padding: 2px 6px; }
+  section { gap: 14px; }
+  .hero img { max-height: 520px; width: auto; margin: 0 auto; }
+  a { color: inherit; text-decoration: none; }
+}
+@page { size: letter; margin: 12mm; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow"><span><b>BELT BEAST</b></span><span>IdeaFormer IR3 V2</span><span>Build guide v0.3 (review draft)</span><span>CC BY-NC-SA 4.0</span></div>
+  <h1>Belt Beast Motor Cooling Build Guide</h1>
+  <p class="lede">CPAP-fed heatsink ducts for the X and Y motors of the IR3 V2 belt printer. By Marcus Doughten and Native Research.</p>
+  <div class="hero"><img src="images/hero_motor.png" alt="Right motor with its cooling ducts: blue top cap, green outside clamp, orange connector clamp and red cable plate." style="max-height:620px;width:auto;max-width:100%;margin:0 auto"></div>
+  <p class="draft"><strong>Review draft.</strong> Some details are still being finalized. If anything is unclear or wrong, send fixes to the authors.</p>
+  <p>Motor cooling works with the stock toolhead or the Belt Beast one. Only here for the Belt Beast toolhead's part-cooling blower? Go straight to steps 10-13.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#before"><span class="n">Start</span><span class="t">Before you start</span><span class="s">Print, buy, tools</span></a>
+  <a href="#motor"><span class="n">Steps 1-5</span><span class="t">Motor cooling</span><span class="s">Per motor, left is a mirror</span></a>
+  <a href="#cpap"><span class="n">Steps 6-9</span><span class="t">Motor-cooling air</span><span class="s">Motor blower, hoses, pass-through</span></a>
+  <a href="#partair"><span class="n">Steps 10-13</span><span class="t">Part-cooling air</span><span class="s">Belt Beast toolhead only</span></a>
+</nav>
+
+<section id="before" class="no-break">
+  <div class="sec-head"><span class="kicker">Start here</span><h2>Before you start</h2></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Print</h3>
+      <p>Parts are in <code>Print/</code> as 3MF and <code>STEP/</code> as STEP.</p>
+      <ul class="plain">
+        <li><b>Motor cooling</b>, <b>Back wall pass-through</b> and <b>CPAP housing</b> folders, plus what you need from <b>CPAP hoses</b>.</li>
+        <li>Left and right parts are mirror images. Print one set of each.</li>
+        <li>Print the cuff fit test ring before the cuff adapter.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Buy</h3>
+      <p>The full list, with every screw length, is in <code>BOM.txt</code>. The main parts:</p>
+      <ul class="plain">
+        <li>1 CPAP blower kit and hose (2 kits if you also build the Belt Beast toolhead)</li>
+        <li>2 heatsinks 28 x 28 x 20 mm</li>
+        <li>4 heatsinks 25 x 25 x 10 mm</li>
+        <li>Thermal pads, 1 mm: 2x 28 x 28 and 4x 25 x 25</li>
+        <li>M3 self-tapping screws, M3 x 12 bolts and nuts</li>
+        <li>Thin closed-cell foam tape</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Tools</h3>
+      <ul class="plain">
+        <li>Drivers to match your M3 self-tapping and M2.5 self-drilling screws</li>
+        <li>Hex key for the motor rear-cap screws and M3 bolts</li>
+        <li>Knife and drill for the back-wall holes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legend"><span><span class="swatch new"></span>Orange or full color: parts you add in that step</span><span><span class="swatch old"></span>Grey: parts already built</span></div>
+</section>
+
+<section id="motor">
+  <div class="sec-head"><span class="kicker">Steps 1-5</span><h2>Motor cooling</h2><p>Shown on the right motor. The left side is a mirror image and goes together the same way. Parts are color coded: blue top cap, green outside clamp, orange connector clamp, red cable plate.</p></div>
+
+  <article class="step" id="step-1">
+    <div class="step-head"><span class="step-num">01</span><h3>Thermal pads and heatsinks</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/m01_pads_heatsinks.png" alt="Motor with three heatsinks and thermal pads."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need (per motor)</span><div class="chips"><span class="chip"><b>1x</b>28 x 28 x 20 heatsink</span><span class="chip"><b>2x</b>25 x 25 x 10 heatsink</span><span class="chip"><b>1x</b>28 x 28 x 1 pad</span><span class="chip"><b>2x</b>25 x 25 x 1 pad</span></div></div>
+        <ol class="do">
+          <li>Clean the motor faces.</li>
+          <li>Rear cap: a 28 x 28 pad and the 28 x 28 x 20 heatsink, turned 45 degrees.</li>
+          <li>Outside face and connector face: a 25 x 25 pad and a 25 x 25 x 10 heatsink each, with the fins parallel to the shaft.</li>
+        </ol>
+        <p class="tip"><strong>Pads.</strong> Use 3 W/mK or better. They compress about 30% when the clamps go on.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-2">
+    <div class="step-head"><span class="step-num">02</span><h3>Top cap (blue)</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/m02_top_cap.png" alt="Blue top cap over the rear heatsink."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need (per motor)</span><div class="chips"><span class="chip">Top cap</span><span class="chip"><b>3x</b>M3 rear-cap screw (+3 mm)</span></div></div>
+        <ol class="do">
+          <li>Remove the motor's 3 rear-cap screws.</li>
+          <li>Set the top cap over the rear heatsink.</li>
+          <li>Fix it through its 3 ears with M3 screws 3 mm longer than the originals.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-3">
+    <div class="step-head"><span class="step-num">03</span><h3>Outside clamp (green)</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/m03_outside_clamp.png" alt="Green outside clamp pressing the outside heatsink."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need (per motor)</span><div class="chips"><span class="chip">Outside clamp</span><span class="chip"><b>1x</b>M3 x 8 self-tap</span><span class="chip"><b>1x</b>M3 x 14 self-tap</span><span class="chip"><b>1x</b>M3 x 20 self-tap</span></div></div>
+        <ol class="do">
+          <li>Fit the clamp over the outside heatsink. It presses the sink about 0.3 mm.</li>
+          <li>M3 x 8 through the clamp's ear into the blue cap.</li>
+          <li>M3 x 14 end screw: the head sits on top of the blue boss and it threads down into the clamp ear.</li>
+          <li>M3 x 20 inside-corner screw: the head sits in the blue roof pocket.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-4">
+    <div class="step-head"><span class="step-num">04</span><h3>Connector clamp (orange)</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/m04_connector_clamp.png" alt="Orange connector clamp with its air spigot, seen from the rear."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need (per motor)</span><div class="chips"><span class="chip">Connector clamp</span><span class="chip"><b>1x</b>M3 x 8 self-tap</span><span class="chip"><b>1x</b>M3 x 14 self-tap</span><span class="chip"><b>1x</b>M3 x 20 self-tap</span><span class="chip"><b>1x</b>M3 x 10 self-tap</span></div></div>
+        <ol class="do">
+          <li>Fit the clamp over the connector-side heatsink, with the motor cable in its gland.</li>
+          <li>Screw it to the blue cap the same way as the green clamp: M3 x 8 ear, M3 x 14 end screw, M3 x 20 inside corner.</li>
+          <li>Join green to orange at the half-lap with an M3 x 10.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-5">
+    <div class="step-head"><span class="step-num">05</span><h3>Cable plate (red)</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/m05_cable_plate.png" alt="Red cable plate sealing the wire slot."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need (per motor)</span><div class="chips"><span class="chip">Cable plate</span><span class="chip"><b>2x</b>M3 x 10 self-tap</span><span class="chip">Foam tape</span></div></div>
+        <ol class="do">
+          <li>Close the wire slot with the cable plate and 2 M3 x 10 screws. It's sized for a round cable about 4 mm thick.</li>
+          <li>Seal any small leaks along the motor corners and the cable groove with thin foam tape.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section id="cpap">
+  <div class="sec-head"><span class="kicker">Steps 6-9</span><h2>Motor-cooling air</h2><p>The motor-cooling blower sits in the CPAP housing and has its own speed knob, so nothing changes in Klipper.</p></div>
+
+  <article class="step" id="step-6">
+    <div class="step-head"><span class="step-num">06</span><h3>Motor blower on the housing</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/c01_motor_blower.png" alt="CPAP housing shell with the motor blower on the right."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Housing shell</span><span class="chip"><b>1x</b>CPAP blower</span><span class="chip"><b>3x</b>M2.5 self-drilling</span></div></div>
+        <ol class="do">
+          <li>The motor blower goes on the right, labeled MOTOR.</li>
+          <li>Feed its wires down through the 32 mm hole under it.</li>
+          <li>Fix it with 3 M2.5 self-drilling screws in the triangle pattern.</li>
+        </ol>
+        <p class="tip"><strong>Second spot.</strong> The other side is for the Belt Beast toolhead's part blower (steps 10-13). With the stock toolhead it stays empty.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-7">
+    <div class="step-head"><span class="step-num">07</span><h3>Driver board and knob</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/c02_motor_boards.png" alt="View from underneath: the blue driver board on the end wall, the black adapter board on the back wall and the knob through the front wall."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip"><b>1x</b>blue driver board</span><span class="chip"><b>1x</b>black adapter board</span><span class="chip">Pot + knob</span><span class="chip">M3 self-tap</span></div></div>
+        <ol class="do">
+          <li>The blue driver board goes on the end wall. The black adapter board goes on the back wall, with the levers facing in.</li>
+          <li>Put the pot through the front wall and fit the knob.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-8">
+    <div class="step-head"><span class="step-num">08</span><h3>Close the housing</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/c03_motor_close.png" alt="Closed CPAP housing."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Side panels L/R</span><span class="chip">Back panel</span><span class="chip">Bottom plate</span><span class="chip">M3 self-tap</span></div></div>
+        <ol class="do">
+          <li>Fit the side panels and the back panel.</li>
+          <li>Screw on the bottom plate last.</li>
+          <li>Mount the housing on the enclosure roof.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-9">
+    <div class="step-head"><span class="step-num">09</span><h3>Hoses and back-wall pass-through</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/c04_hoses.png" alt="Hoses through the back-wall pass-through plates to each motor."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Y connector</span><span class="chip"><b>2x</b>pass-through set</span><span class="chip"><b>8x</b>M3 x 12 + nut</span><span class="chip">15 mm ID hose</span><span class="chip">Coupler, barb cap, cuffs</span></div></div>
+        <ol class="do">
+          <li>Back wall: cut a 27 mm hole and the 7.5 mm bolt holes for each motor. Clamp the inner plate and outer frame together with 4 M3 x 12 bolts and nuts.</li>
+          <li>Motor blower outlet to the Y connector. Then one Y outlet to each motor's orange spigot (air in).</li>
+          <li>Each blue top-cap spigot (air out) runs through the back wall.</li>
+          <li>Use the coupler to join hoses, the cuff adapter for 22 mm cuffs, and the barb cap on any unused barb.</li>
+          <li>Start the blower at 25-40% on its knob.</li>
+        </ol>
+        <p class="tip"><strong>Fit first.</strong> Print the cuff fit test ring and check it on your hose before printing the cuff adapter.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="partair">
+  <div class="sec-head"><span class="kicker">Steps 10-13</span><h2>Part-cooling air</h2><p>Only for the Belt Beast toolhead. Skip this with the stock toolhead. The part blower shares the CPAP housing and runs from the printer's fan port. Building both? Do steps 10 and 11 before you close the housing in step 8, and skip step 12.</p></div>
+
+  <article class="step" id="step-10">
+    <div class="step-head"><span class="step-num">10</span><h3>Part blower on the housing</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/p01_part_blower.png" alt="CPAP housing shell with the part blower on the left."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Housing shell</span><span class="chip"><b>1x</b>CPAP blower</span><span class="chip"><b>3x</b>M2.5 self-drilling</span></div></div>
+        <ol class="do">
+          <li>The part blower goes on the left, labeled PART.</li>
+          <li>Feed its wires down through the 32 mm hole under it.</li>
+          <li>Fix it with 3 M2.5 self-drilling screws in the triangle pattern.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-11">
+    <div class="step-head"><span class="step-num">11</span><h3>Driver board</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/p02_part_boards.png" alt="View from underneath: the blue driver board on the end wall and the black adapter board on the back wall."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip"><b>1x</b>blue driver board</span><span class="chip"><b>1x</b>black adapter board</span><span class="chip">M3 self-tap</span></div></div>
+        <ol class="do">
+          <li>The blue driver board goes on the end wall. The black adapter board goes on the back wall, with the levers facing in.</li>
+          <li>Wire the black adapter's FAN+ and FAN- to the printer's part fan port.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-12">
+    <div class="step-head"><span class="step-num">12</span><h3>Close the housing</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/p03_part_close.png" alt="Closed CPAP housing."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Side panels L/R</span><span class="chip">Back panel</span><span class="chip">Bottom plate</span><span class="chip">M3 self-tap</span></div></div>
+        <ol class="do">
+          <li>Fit the side panels and the back panel.</li>
+          <li>Screw on the bottom plate last.</li>
+          <li>Mount the housing on the enclosure roof.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-13">
+    <div class="step-head"><span class="step-num">13</span><h3>Part-cooling hose</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/p04_part_hose.png" alt="The full printer: the part-cooling hose, in orange, runs from the housing to the toolhead."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">15 mm ID hose</span><span class="chip">Coupler or cuff adapter, as needed</span></div></div>
+        <ol class="do">
+          <li>Run the hose from the part blower to the CPAP duct's port on the toolhead.</li>
+          <li>Use the coupler to join hoses and the cuff adapter for 22 mm cuffs.</li>
+          <li>Move the toolhead from end to end again. The hose should follow without pulling or snagging.</li>
+        </ol>
+        <p class="tip"><strong>Fit first.</strong> Print the cuff fit test ring and check it on your hose before printing the cuff adapter.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <span>Belt Beast by Marcus Doughten and Native Research. Carriage and CPAP duct remixed from the Voron Lich King Toolhead by sanakess.</span>
+  <span>Models and docs: CC BY-NC-SA 4.0. Klipper configs: GPL-3.0. Full credits in CREDITS.md.</span>
+</footer>
+
+</div>
+
+</body>
+</html>

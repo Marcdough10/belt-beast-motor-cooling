@@ -1,0 +1,120 @@
+BELT BEAST - BILL OF MATERIALS
+==============================
+By Marcus Doughten and Native Research. CC BY-NC-SA 4.0.
+Print = 3D printed part (file shown). Buy = purchased part.
+
+
+MOTOR COOLING (X and Y motors)
+------------------------------
+  [Print    ]         1 x  Top cap - right
+                           22 mm air outlet / plenum / 3 bolt ears
+                           File: Print/Motor cooling/Right top cap.3mf ; STEP/Motor cooling/Right top
+                           cap.step
+  [Print    ]         1 x  Top cap - left (mirror)
+                           File: Print/Motor cooling/Left top cap.3mf ; STEP/Motor cooling/Left top
+                           cap.step
+  [Print    ]         1 x  Outside clamp - right
+                           Presses outside sink 0.3 mm / air duct
+                           File: Print/Motor cooling/Right outside clamp.3mf ; STEP/Motor cooling/Right
+                           outside clamp.step
+  [Print    ]         1 x  Outside clamp - left (mirror)
+                           File: Print/Motor cooling/Left outside clamp.3mf ; STEP/Motor cooling/Left
+                           outside clamp.step
+  [Print    ]         1 x  Connector clamp - right
+                           Presses connector sink 0.3 mm / 22 mm air inlet + riser / cable gland
+                           File: Print/Motor cooling/Right connector clamp.3mf ; STEP/Motor cooling/Right
+                           connector clamp.step
+  [Print    ]         1 x  Connector clamp - left (mirror)
+                           File: Print/Motor cooling/Left connector clamp.3mf ; STEP/Motor cooling/Left
+                           connector clamp.step
+  [Print    ]         1 x  Cable clamp plate - right
+                           Seals wire slot / sized for ~4 mm round cable
+                           File: Print/Motor cooling/Right cable plate.3mf ; STEP/Motor cooling/Right cable
+                           plate.step
+  [Print    ]         1 x  Cable clamp plate - left (mirror)
+                           File: Print/Motor cooling/Left cable plate.3mf ; STEP/Motor cooling/Left cable
+                           plate.step
+  [Buy      ]         2 x  Heatsink 28x28x20 mm
+                           Rear cap / mounted rotated 45 deg
+                           File: https://www.newegg.com/p/13C-003M-000P7
+  [Buy      ]         4 x  Heatsink 25x25x10 mm
+                           Outside face + connector face / fins parallel to shaft
+                           File: https://www.newegg.com/p/3C6-073R-000P7
+  [Buy      ]         2 x  Thermal pad 28x28x1 mm
+                           3 W/mK or better / compresses ~30%
+  [Buy      ]         4 x  Thermal pad 25x25x1 mm
+                           3 W/mK or better / compresses ~30%
+  [Buy      ]         6 x  M3 screw - motor rear cap
+                           3 per motor / 3 mm longer than the motor's original rear-cap screws
+  [Buy      ]         4 x  M3 x 8 self-tapping screw
+                           Original clamp screws: green + orange ears into blue (Ø2.5 pilots) / 2 per motor
+  [Buy      ]         6 x  M3 x 10 self-tapping screw
+                           Cable clamp plate (2 per motor) + green-to-orange clamp joint (1 per motor)
+  [Buy      ]         4 x  M3 x 14 self-tapping screw
+                           Clamp end screws (green front end + orange -x end) / head on top of blue boss /
+                           threads down into clamp ear / 1 each per clamp
+  [Buy      ]         4 x  M3 x 20 self-tapping screw
+                           Inside-corner clamp screws / head in the blue roof pocket / threads down into
+                           the green + orange ears (Ø2.5 pilot, ~6.5 mm) / 1 each per clamp
+  [Buy      ]    1 roll x  Foam tape (thin closed-cell)
+                           Seal cable groove and small leaks along motor corners
+  [Buy      ]         1 x  CPAP blower for motor cooling
+                           WS7040-class CPAP fan + controller / mounted outside enclosure / run 25-40%
+                           File: https://fabreeko.com/products/cpap-fan-10ws7040-hose-by-mellow
+  [Buy      ]         1 x  22 mm Y coupler (inlet)
+                           Splits one blower to both motor inlets
+  [Buy      ]    ~1.8 m x  22 mm CPAP hose
+                           Air IN at the orange (connector clamp) spigot: ~0.79 m each (through back wall
+                           -> up over roof -> Y coupler). Air OUT at the blue (top cap) spigot: ~0.11 m
+                           each (through back wall). Plus blower feed
+  [Print    ]         2 x  Back-wall pass-through plate - inner
+                           One per motor / 3 mm plate + 4.6 mm hose sleeves (23 ID, 26 OD) + 4.6 mm bolt
+                           spacers / for 0.2 in canvas-insulation-reflective wall (cut 27 mm + 7.5 mm
+                           holes)
+                           File: Print/Back wall pass-through/Right inner plate.3mf ; STEP/Back wall pass-
+                           through/Right inner plate.step
+  [Print    ]         2 x  Back-wall pass-through clamp frame - outer
+                           One per motor / 3 mm / bottoms on the spacers (wall squeezed ~10%) / hex nut
+                           traps
+                           File: Print/Back wall pass-through/Right outer frame.3mf ; STEP/Back wall pass-
+                           through/Right outer frame.step
+  [Buy      ]         8 x  M3 x 12 bolt + M3 nut
+                           4 per pass-through plate (3 mm plate + 4.6 mm spacer + 3 mm frame)
+
+CPAP HOSES
+----------
+  [Print    ]         1 x  Y connector
+                           3x barb for 15 mm ID hose
+                           File: Print/CPAP hoses/Y connector.3mf ; STEP/CPAP hoses/Y connector.step
+  [Print    ] as needed x  Hose coupler
+                           Barb-barb, 15 mm ID hose
+                           File: Print/CPAP hoses/Hose coupler.3mf ; STEP/CPAP hoses/Hose coupler.step
+  [Print    ] as needed x  Barb cap
+                           Fits over 16.2 mm barb ridges
+                           File: Print/CPAP hoses/Barb cap.3mf ; STEP/CPAP hoses/Barb cap.step
+  [Print    ] as needed x  Cuff adapter
+                           Print the fit test ring first
+                           File: Print/CPAP hoses/Cuff adapter.3mf ; STEP/CPAP hoses/Cuff adapter.step
+  [Print    ]         1 x  Cuff fit test ring
+                           Quick socket fit check for the cuff adapter
+                           File: Print/CPAP hoses/Cuff fit test ring.3mf
+
+CPAP ELECTRONICS HOUSING
+------------------------
+  [Print    ]         1 x  Shell
+                           Walls + top in one piece, prints top-down
+                           File: Print/CPAP housing/Shell.3mf ; STEP/CPAP housing/Shell.step
+  [Print    ]         1 x  Bottom plate
+                           Screws on after the blowers and boards are fitted
+                           File: Print/CPAP housing/Bottom plate.3mf ; STEP/CPAP housing/Bottom plate.step
+  [Print    ]         1 x  Back panel
+                           File: Print/CPAP housing/Back panel.3mf ; STEP/CPAP housing/Back panel.step
+  [Print    ]    1 each x  Side panel left / right
+                           File: Print/CPAP housing/Side panel left.3mf ; Print/CPAP housing/Side panel
+                           right.3mf
+  [Buy      ]         2 x  CPAP blower kit
+                           Holds 2 kits (blower + blue driver board + black adapter board + pot)
+  [Buy      ]         6 x  M2.5 self-drilling screw - blowers
+                           3 per blower, 2.9 mm lid holes
+  [Buy      ] as needed x  M3 self-tapping screw - boards + bottom plate
+                           Pilot holes in the model
