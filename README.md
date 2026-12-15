@@ -11,7 +11,7 @@ Works with the stock toolhead or the [Belt Beast toolhead](https://github.com/Ma
 **[Belt Beast Motor Cooling Build Guide (PDF)](Build%20Guide/Belt%20Beast%20Motor%20Cooling%20Build%20Guide.pdf)**
 
 - **Steps 1-9:** motor cooling
-- **Steps 10-13:** part-cooling blower for the Belt Beast toolhead. Skip these with the stock toolhead.
+- **Steps 10-13:** optional. Put the Belt Beast toolhead's part-cooling blower in the same housing.
 
 ## How it works
 

@@ -172,14 +172,14 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <p class="lede">CPAP-fed heatsink ducts for the X and Y motors of the IR3 V2 belt printer. By Marcus Doughten and Native Research.</p>
   <div class="hero"><img src="images/hero_motor.png" alt="Right motor with its cooling ducts: blue top cap, green outside clamp, orange connector clamp and red cable plate." style="max-height:620px;width:auto;max-width:100%;margin:0 auto"></div>
   <p class="draft"><strong>Review draft.</strong> Some details are still being finalized. If anything is unclear or wrong, send fixes to the authors.</p>
-  <p>Motor cooling works with the stock toolhead or the Belt Beast one. Only here for the Belt Beast toolhead's part-cooling blower? Go straight to steps 10-13.</p>
+  <p>Motor cooling works with the stock toolhead or the Belt Beast one.</p>
 </header>
 
 <nav class="toc" aria-label="Contents">
   <a href="#before"><span class="n">Start</span><span class="t">Before you start</span><span class="s">Print, buy, tools</span></a>
   <a href="#motor"><span class="n">Steps 1-5</span><span class="t">Motor cooling</span><span class="s">Per motor, left is a mirror</span></a>
   <a href="#cpap"><span class="n">Steps 6-9</span><span class="t">Motor-cooling air</span><span class="s">Motor blower, hoses, pass-through</span></a>
-  <a href="#partair"><span class="n">Steps 10-13</span><span class="t">Part-cooling air</span><span class="s">Belt Beast toolhead only</span></a>
+  <a href="#partair"><span class="n">Steps 10-13</span><span class="t">Part-cooling air</span><span class="s">Optional, Belt Beast toolhead</span></a>
 </nav>
 
 <section id="before" class="no-break">
@@ -198,7 +198,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <h3>Buy</h3>
       <p>The full list, with every screw length, is in <code>BOM.txt</code>. The main parts:</p>
       <ul class="plain">
-        <li>1 CPAP blower kit and hose (2 kits if you also build the Belt Beast toolhead)</li>
+        <li>1 CPAP blower kit and hose (2 kits to run the Belt Beast toolhead's part cooling from the same box)</li>
         <li>2 heatsinks 28 x 28 x 20 mm</li>
         <li>4 heatsinks 25 x 25 x 10 mm</li>
         <li>Thermal pads, 1 mm: 2x 28 x 28 and 4x 25 x 25</li>
@@ -311,7 +311,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
           <li>Feed its wires down through the 32 mm hole under it.</li>
           <li>Fix it with 3 M2.5 self-drilling screws in the triangle pattern.</li>
         </ol>
-        <p class="tip"><strong>Second spot.</strong> The other side is for the Belt Beast toolhead's part blower (steps 10-13). With the stock toolhead it stays empty.</p>
+        <p class="tip"><strong>Second spot.</strong> The other side can hold the Belt Beast toolhead's part blower (steps 10-13). Otherwise it stays empty.</p>
       </div>
     </div>
   </article>
@@ -365,7 +365,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 </section>
 
 <section id="partair">
-  <div class="sec-head"><span class="kicker">Steps 10-13</span><h2>Part-cooling air</h2><p>Only for the Belt Beast toolhead. Skip this with the stock toolhead. The part blower shares the CPAP housing and runs from the printer's fan port. Building both? Do steps 10 and 11 before you close the housing in step 8, and skip step 12.</p></div>
+  <div class="sec-head"><span class="kicker">Steps 10-13</span><h2>Part-cooling air</h2><p>Optional. If you have the Belt Beast toolhead, its part blower can share this housing. It runs from the printer's fan port. Do steps 10 and 11 before you close the housing in step 8, and skip step 12.</p></div>
 
   <article class="step" id="step-10">
     <div class="step-head"><span class="step-num">10</span><h3>Part blower on the housing</h3></div>
